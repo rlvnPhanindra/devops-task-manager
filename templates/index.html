@@ -1,0 +1,43 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DevOps Task Manager</title>
+</head>
+<body>
+
+    <h1>DevOps Task Manager</h1>
+
+    <form method="post" action="/add">
+        <input name="task" placeholder="Enter a task" required>
+        <button type="submit">Add task</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {% if task["completed"] %}
+                    <s>{{ task["name"] }}</s>
+                {% else %}
+                    {{ task["name"] }}
+                {% endif %}
+
+                {% if not task["completed"] %}
+                    <form method="post" action="/complete/{{ task['id'] }}">
+                        <button type="submit">Complete</button>
+                    </form>
+                {% endif %}
+
+                <form method="post" action="/delete/{{ task['id'] }}">
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+        {% else %}
+            <li>No tasks yet.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
